@@ -28,9 +28,11 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;ba
 
 /* Festive typography and invitation refinements */
 :root{--sans:'Poppins',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--script:'Allura',cursive}
-body:after{content:"✦      ✧                 ✦             ✧       ✦";position:fixed;inset:0;pointer-events:none;color:#e6c987;opacity:.12;font-size:19px;letter-spacing:3vw;line-height:24vh;text-align:center;white-space:pre-wrap;z-index:0}
+body:after{content:none}
+.background-ornaments{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;z-index:0;opacity:.66}
+body{background-image:radial-gradient(ellipse at 12% 16%,#c6a76a0b,transparent 35%),radial-gradient(ellipse at 88% 80%,#c6a76a0b,transparent 35%)}
 .shell{z-index:1}
-.hero h1{font-family:var(--script);font-size:clamp(66px,9vw,108px);font-weight:400;line-height:.88;letter-spacing:0;text-shadow:0 3px 24px #d2b47720}
+.hero h1{font-family:var(--script);font-size:clamp(66px,9vw,108px);font-weight:400;line-height:1.16;letter-spacing:0;text-shadow:0 3px 24px #d2b47720;max-width:1000px}
 .hero h1 em{font-style:normal;color:#f0dba9}
 .eyebrow,.instruction,.brand,.season,.footer,.progress-line{font-family:var(--sans)}
 .eyebrow{letter-spacing:.24em}
@@ -63,16 +65,48 @@ body:after{content:"✦      ✧                 ✦             ✧       ✦";
 .final-note .signature{font-family:var(--script);font-size:clamp(27px,3.5vw,35px);line-height:1.2;color:#927443;font-style:normal;margin-top:22px}
 .final-note .signature br{display:block}
 .footer{letter-spacing:.12em}
-@media(max-width:680px){.hero h1{font-size:clamp(62px,14vw,86px)}.intro{font-size:37px}.door .word{font-size:27px}.final-note{padding:44px 24px 39px;margin:30px 9px 0}.final-note p:not(.eyebrow):not(.signature){font-size:26px;line-height:1.3}.final-note h2{font-size:58px}.final-note:before,.final-note:after{left:12px;right:12px}}
+@media(max-width:680px){.hero h1{font-size:clamp(42px,11vw,66px);line-height:1.12}.intro{font-size:37px}.door .word{font-size:27px}.final-note{padding:44px 24px 39px;margin:30px 9px 0}.final-note p:not(.eyebrow):not(.signature){font-size:26px;line-height:1.3}.final-note h2{font-size:58px}.final-note:before,.final-note:after{left:12px;right:12px}}
+@media(max-width:680px){.background-ornaments{opacity:.48}}
 @media(prefers-reduced-motion:reduce){body:after{display:none}}
 
 </style>
 </head>
 <body>
+<svg class="background-ornaments" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="softGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b89555"/><stop offset=".48" stop-color="#f0dba2"/><stop offset="1" stop-color="#b89555"/></linearGradient>
+  <g id="flakeArm" fill="none" stroke="url(#softGold)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M0 1C-1-12 1-29 0-47M0-15C-4-20-11-21-16-27c-4-5-2-10 2-10 5 0 6 5 2 7m12 5c4-5 11-6 16-12 4-5 2-10-2-10-5 0-6 5-2 7M0-29c-4-4-9-4-12-9-3-4-1-8 3-8 3 0 4 4 1 6m8 2c4-4 9-4 12-9 3-4 1-8-3-8-3 0-4 4-1 6M0-47c-5 5-5 9 0 12 5-3 5-7 0-12"/>
+   <path d="M-1-8C-7-11-12-11-16-15M1-8C7-11 12-11 16-15M-1-22C-7-25-10-28-13-32M1-22C7-25 10-28 13-32"/>
+   <circle cx="0" cy="-4" r="1.6"/><circle cx="0" cy="-42" r="1.2"/>
+  </g>
+  <g id="ornateFlake" fill="none" stroke="url(#softGold)" stroke-linecap="round" stroke-linejoin="round">
+   <g stroke-width="1.15">
+    <use href="#flakeArm"/><use href="#flakeArm" transform="rotate(45)"/><use href="#flakeArm" transform="rotate(90)"/><use href="#flakeArm" transform="rotate(135)"/>
+    <use href="#flakeArm" transform="rotate(180)"/><use href="#flakeArm" transform="rotate(225)"/><use href="#flakeArm" transform="rotate(270)"/><use href="#flakeArm" transform="rotate(315)"/>
+   </g>
+   <g stroke-width=".8"><path d="M0-12C7-12 12-7 12 0 12 7 7 12 0 12-7 12-12 7-12 0-12-7-7-12 0-12Z"/><path d="M0-8 8 0 0 8-8 0Z"/><circle r="3.2"/><path d="M0-12v-4m12 16h4M0 12v4m-12-16h-4"/></g>
+   <circle r="1.2" fill="#f0dba2" stroke="none"/>
+  </g>
+ </defs>
+ <g opacity=".86">
+  <use href="#ornateFlake" transform="translate(125 105) scale(.82)"/><use href="#ornateFlake" transform="translate(250 250) scale(.5)"/>
+  <use href="#ornateFlake" transform="translate(205 465) scale(.68)"/><use href="#ornateFlake" transform="translate(100 790) scale(.74)"/>
+  <use href="#ornateFlake" transform="translate(405 865) scale(.45)"/><use href="#ornateFlake" transform="translate(500 130) scale(.42)"/>
+  <use href="#ornateFlake" transform="translate(705 535) scale(.48)"/><use href="#ornateFlake" transform="translate(910 120) scale(.4)"/>
+  <use href="#ornateFlake" transform="translate(1110 535) scale(.52)"/><use href="#ornateFlake" transform="translate(700 615) scale(.42)"/>
+  <use href="#ornateFlake" transform="translate(920 820) scale(.58)"/><use href="#ornateFlake" transform="translate(520 650) scale(.4)"/>
+  <use href="#ornateFlake" transform="translate(1210 105) scale(.8)"/><use href="#ornateFlake" transform="translate(1320 340) scale(.6)"/>
+  <use href="#ornateFlake" transform="translate(1190 590) scale(.72)"/><use href="#ornateFlake" transform="translate(1335 825) scale(.78)"/>
+  <use href="#ornateFlake" transform="translate(1070 930) scale(.42)"/><use href="#ornateFlake" transform="translate(285 575) scale(.4)"/>
+ </g>
+ <g fill="#f0dba2" opacity=".64">
+  <path d="m65 320 2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5zm240 355 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm-165-115 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm1080-370 2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5zm130 440 2 5 5 2-5 2-2 5-2-5-5-2 5-2zm-210 160 2 5 5 2-5 2-2 5-2-5-5-2 5-2zM480 380l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zm440 130 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5zm-200-290 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/>
+ </g>
+</svg>
 <div id="confetti" aria-hidden="true"></div>
 <main class="shell">
  <div class="topbar"><div class="brand"><b>Health Connect</b> &nbsp;·&nbsp; A little appreciation</div><div class="season">The Christmas edition &nbsp;✧</div></div>
- <span class="botanical left" aria-hidden="true">❧</span><span class="botanical right" aria-hidden="true">❧</span>
  <header class="hero">
   <p class="eyebrow">Health Connect presents</p>
   <h1>Designed with empathy.<br><em>Made with care.</em></h1>
@@ -107,24 +141,24 @@ Wishing you a wonderful Christmas, plenty of happiness, and a fantastic year ahe
  <footer class="footer">Made with <span>♥</span> by your Health Connect team</footer>
 </main>
 <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <article class="letter"><button class="close" id="close" aria-label="Close message">×</button><p class="count" id="modalCount"></p><h2 id="modalTitle"></h2><div class="message" id="modalMessage"></div><p class="sign">With appreciation, <br>The Health Connect Team</p><div class="ornament">✧ &nbsp; ✦ &nbsp; ✧</div></article>
+ <article class="letter"><button class="close" id="close" aria-label="Close message">×</button><p class="count" id="modalCount"></p><h2 id="modalTitle"></h2><div class="message" id="modalMessage"></div><p class="sign"><span id="modalSignoff">With appreciation,</span><br>The Health Connect Team</p><div class="ornament">✧ &nbsp; ✦ &nbsp; ✧</div></article>
 </div>
 <script>
 const moments=[
- {title:"Designed with empathy",message:"Great design starts with understanding people.\n\nThank you for bringing compassion and a human-centred perspective to the experiences we’re building. It’s a really important part of what makes our work matter."},
- {title:"A little creative magic",message:"Thank you for bringing ideas to life, finding thoughtful solutions and helping turn complex things into experiences that feel simple, intuitive and effortless.\n\nYour creativity helps us see what’s possible."},
- {title:"Clarity in the details",message:"The little details often make the biggest difference.\n\nYour methodical approach, attention to detail and thoughtful communication help bring clarity to what we’re creating together. Thank you for the care you put into your work."},
- {title:"Better together",message:"Great things happen when talented people collaborate.\n\nThank you for being such a valued part of our team and for the care you bring to working together, wherever in the world we happen to be."},
- {title:"Making a difference",message:"Ultimately, what we’re building is about people.\n\nThank you for helping us create experiences that make a genuine difference to those who give and receive care. Your contribution matters."}
+ {title:"Designed with empathy",message:"Great design starts with understanding people.\n\nThank you for bringing compassion and a human-centred perspective to the experiences we’re building. It’s a really important part of what makes our work matter.",signoff:"With heartfelt thanks,"},
+ {title:"A little creative magic",message:"Thank you for bringing ideas to life, finding thoughtful solutions and helping turn complex things into experiences that feel simple, intuitive and effortless.\n\nYour creativity helps us see what’s possible.",signoff:"With warmest wishes,"},
+ {title:"Clarity in the details",message:"The little details often make the biggest difference.\n\nYour methodical approach, attention to detail and thoughtful communication help bring clarity to what we’re creating together. Thank you for the care you put into your work.",signoff:"With gratitude for the care you bring,"},
+ {title:"Better together",message:"Great things happen when talented people collaborate.\n\nThank you for being such a valued part of our team and for the care you bring to working together, wherever in the world we happen to be.",signoff:"With thanks for all you bring,"},
+ {title:"Making a difference",message:"Ultimately, what we’re building is about people.\n\nThank you for helping us create experiences that make a genuine difference to those who give and receive care. Your contribution matters.",signoff:"With appreciation and warmest wishes,"}
 ];
 const doors=[...document.querySelectorAll(".door")],backdrop=document.getElementById("backdrop"),closeBtn=document.getElementById("close"),opened=new Set();
 let lastFocus=null,finalShown=false;
 function updateProgress(){const n=opened.size;document.querySelectorAll(".star").forEach((s,i)=>s.classList.toggle("on",i<n));document.getElementById("progress").innerHTML='<strong>'+n+' of 5</strong> moments discovered';if(n===5){document.getElementById("completion").classList.add("show");document.getElementById("finalNote").classList.add("show");if(!finalShown){finalShown=true;celebrate()}}}
-function showMessage(title,message,count){lastFocus=document.activeElement;document.getElementById("modalCount").textContent=count;document.getElementById("modalTitle").textContent=title;document.getElementById("modalMessage").textContent=message;backdrop.classList.add("open");document.body.style.overflow="hidden";closeBtn.focus()}
+function showMessage(title,message,count,signoff="With appreciation,"){lastFocus=document.activeElement;document.getElementById("modalCount").textContent=count;document.getElementById("modalTitle").textContent=title;document.getElementById("modalMessage").textContent=message;document.getElementById("modalSignoff").textContent=signoff;backdrop.classList.add("open");document.body.style.overflow="hidden";closeBtn.focus()}
 function hideMessage(){backdrop.classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
-doors.forEach((door,i)=>door.addEventListener("click",()=>{opened.add(i);door.classList.add("done");door.querySelector(".hint").textContent="✓ Discovered";door.setAttribute("aria-label","Revisit moment "+(i+1)+": "+moments[i].title);updateProgress();showMessage(moments[i].title,moments[i].message,"MOMENT 0"+(i+1)+"  ·  A LITTLE THANK YOU")}));
+doors.forEach((door,i)=>door.addEventListener("click",()=>{opened.add(i);door.classList.add("done");door.querySelector(".hint").textContent="✓ Discovered";door.setAttribute("aria-label","Revisit moment "+(i+1)+": "+moments[i].title);updateProgress();showMessage(moments[i].title,moments[i].message,"MOMENT 0"+(i+1)+"  ·  A LITTLE THANK YOU",moments[i].signoff)}));
 closeBtn.addEventListener("click",hideMessage);backdrop.addEventListener("click",e=>{if(e.target===backdrop)hideMessage()});document.addEventListener("keydown",e=>{if(!backdrop.classList.contains("open"))return;if(e.key==="Escape"){hideMessage();return}if(e.key==="Tab"){e.preventDefault();closeBtn.focus()}});
-document.getElementById("surprise").addEventListener("click",()=>showMessage("Psst… one more thing.","You’re appreciated more than you know. ♥","A LITTLE SECRET  ·  JUST FOR YOU"));
+document.getElementById("surprise").addEventListener("click",()=>showMessage("Psst… one more thing.","A little reminder: the care, thought and kindness you bring make a difference every day. We’re so lucky to have you on the team. ♥","A LITTLE SECRET  ·  JUST FOR YOU","Sending a little Christmas cheer,"));
 function celebrate(){const holder=document.getElementById("confetti");for(let i=0;i<64;i++){const p=document.createElement("i");p.className="piece";p.style.left=Math.random()*100+"%";p.style.animationDelay=Math.random()*1.3+"s";p.style.animationDuration=(2.5+Math.random()*2)+"s";p.style.transform="rotate("+Math.random()*180+"deg)";if(i%3===0)p.style.borderRadius="50%";holder.appendChild(p);setTimeout(()=>p.remove(),5200)}}
 </script>
 </body>
