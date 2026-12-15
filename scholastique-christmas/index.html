@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#142d25">
 <meta name="description" content="A little Christmas experience, designed with appreciation for Scholastique.">
 <title>A Little Christmas Experience · Scholastique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--forest:#142d25;--forest2:#203d31;--ivory:#f7f3e9;--paper:#fffdf7;--gold:#c6a76a;--gold-light:#ead9ad;--sage:#a7b6a0;--ink:#24342c;--muted:#778078;--serif:Georgia,'Times New Roman',serif;--sans:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--ivory);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
@@ -22,6 +25,47 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;ba
 @keyframes fade{from{opacity:0}to{opacity:1}}@keyframes unfold{from{opacity:0;transform:translateY(18px) scale(.96) rotateX(8deg)}to{opacity:1;transform:none}}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
 @media(max-width:680px){.shell{padding:22px 18px 42px}.hero{padding:55px 0 28px}.botanical{font-size:46px;top:65px!important}.botanical.left{left:-12px}.botanical.right{right:-12px}.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.door{min-height:145px}.door:last-child{grid-column:1/-1;min-height:130px}.letter{padding:40px 29px 30px}.letter .message{font-size:15px}.season{font-size:8px}.topbar{padding-bottom:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Festive typography and invitation refinements */
+:root{--sans:'Poppins',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--script:'Allura',cursive}
+body:after{content:"✦      ✧                 ✦             ✧       ✦";position:fixed;inset:0;pointer-events:none;color:#e6c987;opacity:.12;font-size:19px;letter-spacing:3vw;line-height:24vh;text-align:center;white-space:pre-wrap;z-index:0}
+.shell{z-index:1}
+.hero h1{font-family:var(--script);font-size:clamp(66px,9vw,108px);font-weight:400;line-height:.88;letter-spacing:0;text-shadow:0 3px 24px #d2b47720}
+.hero h1 em{font-style:normal;color:#f0dba9}
+.eyebrow,.instruction,.brand,.season,.footer,.progress-line{font-family:var(--sans)}
+.eyebrow{letter-spacing:.24em}
+.intro{font-family:var(--script);font-size:clamp(34px,4.2vw,46px);line-height:1.15;color:#f0dfb9}
+.sub{font-size:12px;letter-spacing:.015em}
+.rule{font-family:var(--script);font-size:25px;letter-spacing:.02em;color:#e9d39f}
+.door{border-color:#d3b77788;background:linear-gradient(145deg,#315444 0%,#1a3429 68%,#243e31 100%);box-shadow:inset 0 0 0 1px #f0dba911}
+.door:after{content:"✧";position:absolute;right:13px;top:8px;color:#e6ca8c80;font-size:13px;transition:transform .35s,opacity .35s;opacity:.6}
+.door:hover:after{transform:rotate(45deg) scale(1.5);opacity:1}
+.door .number{font-family:var(--script);font-size:36px;font-style:normal}
+.door .word{font-family:var(--script);font-size:29px;line-height:1}
+.door .hint{font-family:var(--sans);font-size:9px}
+.star.on{text-shadow:0 0 15px #f0d28a99,0 0 30px #d9b86b66}
+.completion h2,.surprise{font-family:var(--script)}
+.completion h2{font-size:39px}
+.surprise{font-size:25px;padding:10px 24px;border-radius:30px}
+.letter h2{font-family:var(--script);font-size:clamp(43px,7vw,56px);font-weight:400;line-height:1}
+.letter .message{font-family:var(--sans);font-size:14px;line-height:1.95}
+.letter .sign{font-family:var(--script);font-size:27px;font-style:normal}
+.letter .count{font-family:var(--sans)}
+/* A light, elegant invitation scroll for the closing message */
+.final-note{position:relative;isolation:isolate;max-width:720px;margin:38px auto 0;padding:52px clamp(28px,6vw,68px) 45px;background:linear-gradient(105deg,#f5efdf 0%,#fffdf5 16%,#fffef9 50%,#f8f0df 100%);border:1px solid #c7a45e;outline:1px solid #e5d4ac;outline-offset:6px;border-radius:3px;box-shadow:0 22px 60px #06130d70,0 3px 10px #06130d35;text-align:center}
+.final-note:before,.final-note:after{content:"";position:absolute;left:18px;right:18px;height:13px;border:1px solid #c7a45e;border-left:0;border-right:0;opacity:.75;pointer-events:none}
+.final-note:before{top:13px;border-radius:50% 50% 0 0 / 100% 100% 0 0}
+.final-note:after{bottom:13px;border-radius:0 0 50% 50% / 0 0 100% 100%}
+.final-note .eyebrow{font-size:10px;letter-spacing:.25em;color:#9b7b43;margin-bottom:10px}
+.final-note h2{font-family:var(--script);font-size:clamp(54px,8vw,76px);font-weight:400;line-height:.95;color:#284536;margin:0 0 20px}
+.final-note h2:after{content:"✧  ❦  ✧";display:block;font-family:var(--sans);font-size:16px;letter-spacing:.35em;color:#bd9b59;margin-top:17px}
+.final-note p:not(.eyebrow):not(.signature){font-family:var(--script);font-size:clamp(25px,3.2vw,31px);line-height:1.34;color:#45594c;white-space:pre-line;margin:0}
+.final-note .signature{font-family:var(--script);font-size:clamp(27px,3.5vw,35px);line-height:1.2;color:#927443;font-style:normal;margin-top:22px}
+.final-note .signature br{display:block}
+.footer{letter-spacing:.12em}
+@media(max-width:680px){.hero h1{font-size:clamp(62px,14vw,86px)}.intro{font-size:37px}.door .word{font-size:27px}.final-note{padding:44px 24px 39px;margin:30px 9px 0}.final-note p:not(.eyebrow):not(.signature){font-size:26px;line-height:1.3}.final-note h2{font-size:58px}.final-note:before,.final-note:after{left:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){body:after{display:none}}
+
 </style>
 </head>
 <body>
