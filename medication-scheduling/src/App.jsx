@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const routes = [
@@ -73,6 +73,17 @@ const scheduleGroupFor = (entry) => {
   return 'Due & Upcoming'
 }
 const timeValue = (time) => /^\\d{2}:\\d{2}$/.test(time) ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : Number.MAX_SAFE_INTEGER
+const statusForScheduledTime = (time, now) => {
+  const scheduled = timeValue(time)
+  if (scheduled === Number.MAX_SAFE_INTEGER) return 'No time set'
+  const current = now.getHours() * 60 + now.getMinutes()
+  const minutesAfterDue = current - scheduled
+  if (minutesAfterDue >= 60) return 'Late'
+  if (minutesAfterDue >= 15) return 'Overdue'
+  if (minutesAfterDue >= 0) return 'Due Now'
+  if (minutesAfterDue >= -30) return 'Due Soon'
+  return 'Scheduled'
+}
 const outcomeOptions = ['Administered', 'Declined', 'Missed', 'Not Given']
 const routeFor = (code) => routes.find((route) => route.code === code)
 
@@ -105,6 +116,16 @@ function RouteIcon({ code, size = 17 }) {
 function App() {
   const [activeView, setActiveView] = useState('schedule')
   const [entries, setEntries] = useState(initialEntries)
+  const [currentTime, setCurrentTime] = useState(() => new Date())
+  useEffect(() => {
+    const clock = setInterval(() => setCurrentTime(new Date()), 30000)
+    return () => clearInterval(clock)
+  }, [])
+  const scheduleEntries = useMemo(() => entries.map((entry) => {
+    if (entry.outcome || entry.status === 'Complete') return { ...entry, status: 'Complete' }
+    if (entry.status === 'Review required' || entry.status === 'As needed' || entry.status === 'No time set') return entry
+    return { ...entry, status: statusForScheduledTime(entry.time, currentTime) }
+  }), [entries, currentTime])
   const [history, setHistory] = useState(seedHistory)
   const [routeQuery, setRouteQuery] = useState('')
   const [selectedRoute, setSelectedRoute] = useState('PO')
@@ -178,9 +199,9 @@ function App() {
   }
 
   const counts = {
-    complete: entries.filter((entry) => entry.status === 'Complete').length,
-    outstanding: entries.filter((entry) => entry.status !== 'Complete' && entry.status !== 'As needed' && entry.status !== 'No time set').length,
-    prn: entries.filter((entry) => entry.group === 'As Needed (PRN)').length,
+    complete: scheduleEntries.filter((entry) => entry.status === 'Complete').length,
+    outstanding: scheduleEntries.filter((entry) => entry.status !== 'Complete' && entry.status !== 'As needed' && entry.status !== 'No time set').length,
+    prn: scheduleEntries.filter((entry) => entry.status === 'As needed').length,
   }
 
   return (
@@ -214,12 +235,12 @@ function App() {
           {activeView === 'schedule' && <section className="schedule-view">
             <div className="section-heading"><div><h2>Daily Medication Schedule</h2><p>Medication due today and the outcome of each administration attempt.</p></div><div className="date-controls"><button aria-label="Previous day">‹</button><button className="date-pill">Today, Thu, 17 Dec 2026 ▦</button><button aria-label="Next day">›</button></div></div>
             <div className="summary-strip">
-              <div><span className="summary-label">SCHEDULE ENTRIES</span><strong>{entries.length}</strong></div><div><span className="summary-label">COMPLETED</span><strong>{counts.complete}</strong></div><div><span className="summary-label">NEEDS ATTENTION</span><strong>{counts.outstanding}</strong></div><div><span className="summary-label">PRN MEDICATIONS</span><strong>{counts.prn}</strong></div>
+              <div><span className="summary-label">SCHEDULE ENTRIES</span><strong>{scheduleEntries.length}</strong></div><div><span className="summary-label">COMPLETED</span><strong>{counts.complete}</strong></div><div><span className="summary-label">NEEDS ATTENTION</span><strong>{counts.outstanding}</strong></div><div><span className="summary-label">PRN MEDICATIONS</span><strong>{counts.prn}</strong></div>
             </div>
             <div className="schedule-table">
               <div className="table-header"><span>Due time</span><span>Medication</span><span>Route of administration</span><span>Special instructions</span><span>Status</span><span>Administration</span></div>
               {groups.map((group) => {
-                const items = entries.filter((entry) => scheduleGroupFor(entry) === group).sort((a, b) => timeValue(a.time) - timeValue(b.time) || a.id - b.id)
+                const items = scheduleEntries.filter((entry) => scheduleGroupFor(entry) === group).sort((a, b) => timeValue(a.time) - timeValue(b.time) || a.id - b.id)
                 return <div className="schedule-group" key={group}>
                   <div className="group-heading"><span className={'group-dot ' + (group === 'Review Required' ? 'orange' : group === 'Needs Recording' ? 'red' : group === 'As Needed (PRN)' ? 'purple' : 'blue')} /><strong>{group}</strong><span className="group-count">{items.length}</span></div>
                   {items.map((entry) => {
