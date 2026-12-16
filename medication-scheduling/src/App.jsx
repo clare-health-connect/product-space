@@ -72,7 +72,7 @@ const scheduleGroupFor = (entry) => {
   if (entry.status === 'As needed') return 'As Needed (PRN)'
   return 'Due & Upcoming'
 }
-const timeValue = (time) => /^\\d{2}:\\d{2}$/.test(time) ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : Number.MAX_SAFE_INTEGER
+const timeValue = (time) => /^\d{2}:\d{2}$/.test(time) ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : Number.MAX_SAFE_INTEGER
 const statusForScheduledTime = (time, now) => {
   const scheduled = timeValue(time)
   if (scheduled === Number.MAX_SAFE_INTEGER) return 'No time set'
