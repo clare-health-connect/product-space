@@ -89,6 +89,21 @@ const routeFor = (code) => routes.find((route) => route.code === code)
 
 const formatMedicationName = (name) => name ? name.charAt(0).toUpperCase() + name.slice(1) : ''
 
+function FormIcon({ form, size = 25 }) {
+  const value = (form || '').toLowerCase()
+  let shape
+  if (value.includes('tablet')) shape = <><rect x="4" y="7" width="16" height="10" rx="5" /><path d="M12 7v10" /></>
+  else if (value.includes('capsule')) shape = <><rect x="3" y="7" width="18" height="10" rx="5" transform="rotate(-35 12 12)" /><path d="m8 7 8 10" /></>
+  else if (value.includes('injection')) shape = <><path d="m7 17 9-9 3 3-9 9H7z" /><path d="m14 7 3-3 4 4-3 3M5 19l-2 2M9 15l-3-3M16 8l-3-3" /></>
+  else if (value.includes('drop')) shape = <><path d="M12 3c-2.5 4-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7-6-11Z" /><path d="M9 15a3 3 0 0 0 3 3" /></>
+  else if (value.includes('spray')) shape = <><rect x="8" y="9" width="10" height="12" rx="2" /><path d="M11 9V6h5l2 3M16 6h4M20 6l2-2M20 6l2 2" /></>
+  else if (value.includes('patch')) shape = <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 8l8 8M16 8l-8 8" /></>
+  else if (value.includes('cream')) shape = <><path d="M8 4h8l-1 4H9zM9 8h6l2 12H7z" /><path d="M10 12h4" /></>
+  else if (value.includes('inhaler')) shape = <><path d="M8 4h8v6h3v10H8z" /><path d="M8 10H5v4h3M12 4v-2" /></>
+  else shape = <><path d="M8 3h8v4l2 2v12H6V9l2-2z" /><path d="M8 7h8M9 13h6" /></>
+  return <svg className="form-icon-svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{shape}</svg>
+}
+
 function RouteIcon({ code, size = 17 }) {
   const oral = ['B', 'DT', 'PO', 'SL', 'TL'].includes(code)
   const eye = ['IO', 'OP'].includes(code)
@@ -247,7 +262,7 @@ function App() {
                     const route = routeFor(entry.route)
                     return <article className={'schedule-row ' + (entry.status === 'Complete' ? 'is-complete' : '')} key={entry.id}>
                       <div className="due-time"><strong>{entry.time}</strong>{entry.status === 'Due Soon' && <small>Due soon</small>}</div>
-                      <div className="medication-cell"><div className="med-name">{formatMedicationName(entry.name)}</div><div className="med-meta">{entry.dose} <span>·</span> {entry.form}</div>{entry.flag && <span className="flag">⚑ {entry.flag}</span>}</div>
+                      <div className="medication-cell"><div className="med-name-line"><FormIcon form={entry.form} size={25} /><div className="medication-name-copy"><div className="med-name">{formatMedicationName(entry.name)}</div><div className="med-meta">{entry.dose} <span>·</span> {entry.form}</div></div></div>{entry.flag && <span className="flag">⚑ {entry.flag}</span>}</div>
                       <div className="route-cell">{route ? <><RouteIcon code={route.code} size={32} /><div className="route-copy"><div className="route-cell-title"><strong>{route.name}</strong><small>{route.code}</small></div><div className="route-explainer">{route.friendly}</div></div></> : <span className="no-instructions">Route not recorded</span>}</div>
                       <div className="instructions-cell">{entry.instructions || <span className="no-instructions">—</span>}</div>
                       <div><span className={'status-pill ' + (entry.status === 'Complete' ? 'complete' : entry.status === 'Review required' ? 'review' : entry.status === 'Due Soon' ? 'due-soon' : entry.status === 'As needed' ? 'prn' : entry.status.toLowerCase().replaceAll(' ', '-'))}>{entry.status === 'Complete' ? 'Complete' : entry.status}</span></div>
