@@ -129,12 +129,6 @@ function App() {
     setRecording(null)
   }
 
-  const openRouteSelector = (context) => {
-    setRouteSearchContext(context)
-    setRouteQuery('')
-    setRouteModalOpen(true)
-  }
-
   const addMedication = () => {
     if (!newMedicationName.trim()) return
     const med = { id: Date.now(), group: 'Upcoming', time: '16:00', name: newMedicationName.trim(), form: newMedicationForm, route: newMedicationRoute, instructions: 'New demonstration medication', dose: newMedicationDose || 'As prescribed', status: 'Scheduled', flag: '', outcome: null }
