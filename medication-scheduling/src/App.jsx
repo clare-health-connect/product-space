@@ -44,6 +44,10 @@ const initialEntries = [
   { id: 6, group: 'Upcoming', time: '12:00', name: 'Xailin eye drops', form: 'Eye drops', route: 'OP', instructions: 'Right eye', dose: '1 drop', status: 'Scheduled', flag: '', outcome: null },
   { id: 7, group: 'Upcoming', time: '14:23', name: 'Diazepam', form: 'Capsule', route: 'PO', instructions: 'Testing variable doses', dose: '500 mg', status: 'Scheduled', flag: 'HDAT', outcome: null },
   { id: 8, group: 'Upcoming', time: '15:30', name: 'Retinol', form: 'Capsule', route: 'PO', instructions: '', dose: '45 mg', status: 'Scheduled', flag: '', outcome: null },
+  { id: 14, group: 'Upcoming', time: '13:00', name: 'Example ear drops', form: 'Ear drops', route: 'OT', instructions: 'Demonstration: left ear', dose: '2 drops', status: 'Scheduled', flag: '', outcome: null },
+  { id: 15, group: 'Upcoming', time: '13:30', name: 'Example nasal spray', form: 'Nasal spray', route: 'IN', instructions: 'Demonstration: one spray each nostril', dose: '1 spray', status: 'Scheduled', flag: '', outcome: null },
+  { id: 16, group: 'Upcoming', time: '16:15', name: 'Example injection', form: 'Injection', route: 'SC', instructions: 'Illustrative subcutaneous route example', dose: '1 dose', status: 'Scheduled', flag: '', outcome: null },
+  { id: 17, group: 'Upcoming', time: '18:00', name: 'Example medicated patch', form: 'Patch', route: 'TD', instructions: 'Demonstration: patch application site recorded separately', dose: '1 patch', status: 'Scheduled', flag: '', outcome: null },
   { id: 9, group: 'Administration Times Not Set', time: 'Not set', name: 'Emollient cream', form: 'Cream', route: 'TP', instructions: 'Apply as prescribed', dose: 'As directed', status: 'No time set', flag: '', outcome: null },
   { id: 10, group: 'As Needed (PRN)', time: 'As needed', name: 'Iron', form: 'Capsule', route: 'PO', instructions: 'No more than twice a day - ideally with food', dose: '10 g', status: 'As needed', flag: '', outcome: null },
   { id: 11, group: 'As Needed (PRN)', time: 'As needed', name: 'Paracetamol', form: 'Tablet', route: 'PO', instructions: 'This is a special instruction', dose: '500 mg', status: 'As needed', flag: '', outcome: null },
@@ -59,7 +63,16 @@ const seedHistory = [
   { id: 107, date: '13/12/2026', time: '09:02', name: 'Medication record', form: 'Not recorded', route: null, scheduledDose: 'Not recorded', actualDose: '', outcome: 'Administered', detail: 'Some details were not captured in this historical record.', by: 'Clare Manager', flag: '', legacy: true },
 ]
 
-const groups = ['Review Required', 'Needs Recording', 'Upcoming', 'Administration Times Not Set', 'As Needed (PRN)']
+const groups = ['Needs Recording', 'Due & Upcoming', 'Completed', 'Review Required', 'Administration Times Not Set', 'As Needed (PRN)']
+const scheduleGroupFor = (entry) => {
+  if (entry.status === 'Complete') return 'Completed'
+  if (entry.status === 'Overdue' || entry.status === 'Late' || entry.status === 'Due Now') return 'Needs Recording'
+  if (entry.status === 'Review required') return 'Review Required'
+  if (entry.status === 'No time set') return 'Administration Times Not Set'
+  if (entry.status === 'As needed') return 'As Needed (PRN)'
+  return 'Due & Upcoming'
+}
+const timeValue = (time) => /^\\d{2}:\\d{2}$/.test(time) ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : Number.MAX_SAFE_INTEGER
 const outcomeOptions = ['Administered', 'Declined', 'Missed', 'Not Given']
 const routeFor = (code) => routes.find((route) => route.code === code)
 
@@ -157,7 +170,7 @@ function App() {
 
   const addMedication = () => {
     if (!newMedicationName.trim()) return
-    const med = { id: Date.now(), group: 'Upcoming', time: '16:00', name: newMedicationName.trim(), form: newMedicationForm, route: newMedicationRoute, instructions: 'New demonstration medication', dose: newMedicationDose || 'As prescribed', status: 'Scheduled', flag: '', outcome: null }
+    const med = { id: Date.now(), group: 'Due & Upcoming', time: '16:00', name: newMedicationName.trim(), form: newMedicationForm, route: newMedicationRoute, instructions: 'New demonstration medication', dose: newMedicationDose || 'As prescribed', status: 'Scheduled', flag: '', outcome: null }
     setEntries((current) => [...current, med])
     setNewMedicationName('')
     setNewMedicationDose('')
@@ -193,9 +206,9 @@ function App() {
           </div>
           <section className="service-user-strip"><div className="service-avatar">EC</div><div><strong>Emily Carter</strong><span>Rose Lodge Care Service · Active Service User</span></div><div className="strip-meta"><span>Daily medication overview</span><b>Thursday, 17 December 2026</b></div></section>
           <nav className="view-tabs" aria-label="Medication sections">
+            <button className={activeView === 'medications' ? 'selected' : ''} onClick={() => setActiveView('medications')}>Current Medications</button>
             <button className={activeView === 'schedule' ? 'selected' : ''} onClick={() => setActiveView('schedule')}>Daily Medication Schedule</button>
             <button className={activeView === 'history' ? 'selected' : ''} onClick={() => setActiveView('history')}>Medication Administration Record</button>
-            <button className={activeView === 'medications' ? 'selected' : ''} onClick={() => setActiveView('medications')}>Current Medications</button>
             <button className={activeView === 'routes' ? 'selected' : ''} onClick={() => setActiveView('routes')}>Routes of Administration <span className="tab-count">29</span></button>
           </nav>
 
@@ -207,7 +220,7 @@ function App() {
             <div className="schedule-table">
               <div className="table-header"><span>Due time</span><span>Medication</span><span>Route of administration</span><span>Special instructions</span><span>Status</span><span>Administration</span></div>
               {groups.map((group) => {
-                const items = entries.filter((entry) => entry.group === group)
+                const items = entries.filter((entry) => scheduleGroupFor(entry) === group).sort((a, b) => timeValue(a.time) - timeValue(b.time) || a.id - b.id)
                 return <div className="schedule-group" key={group}>
                   <div className="group-heading"><span className={'group-dot ' + (group === 'Review Required' ? 'orange' : group === 'Needs Recording' ? 'red' : group === 'As Needed (PRN)' ? 'purple' : 'blue')} /><strong>{group}</strong><span className="group-count">{items.length}</span></div>
                   {items.map((entry) => {
@@ -215,7 +228,7 @@ function App() {
                     return <article className={'schedule-row ' + (entry.status === 'Complete' ? 'is-complete' : '')} key={entry.id}>
                       <div className="due-time"><strong>{entry.time}</strong>{entry.status === 'Due Soon' && <small>Due soon</small>}</div>
                       <div className="medication-cell"><div className="med-name">{formatMedicationName(entry.name)}</div><div className="med-meta">{entry.dose} <span>·</span> {entry.form}</div>{entry.flag && <span className="flag">⚑ {entry.flag}</span>}</div>
-                      <div className="route-cell">{route ? <><div className="route-cell-title"><RouteIcon code={route.code} /><strong>{route.name}</strong><small>{route.code}</small></div><div className="route-explainer">{route.friendly}</div></> : <span className="no-instructions">Route not recorded</span>}</div>
+                      <div className="route-cell">{route ? <><RouteIcon code={route.code} size={32} /><div className="route-copy"><div className="route-cell-title"><strong>{route.name}</strong><small>{route.code}</small></div><div className="route-explainer">{route.friendly}</div></div></> : <span className="no-instructions">Route not recorded</span>}</div>
                       <div className="instructions-cell">{entry.instructions || <span className="no-instructions">—</span>}</div>
                       <div><span className={'status-pill ' + (entry.status === 'Complete' ? 'complete' : entry.status === 'Review required' ? 'review' : entry.status === 'Due Soon' ? 'due-soon' : entry.status === 'As needed' ? 'prn' : entry.status.toLowerCase().replaceAll(' ', '-'))}>{entry.status === 'Complete' ? 'Complete' : entry.status}</span></div>
                       <div className="administration-cell">{entry.outcome ? <><div className="admin-top"><span className={'outcome-pill ' + entry.outcome.result.toLowerCase().replace(' ', '-')}>{entry.outcome.result}</span><strong>{entry.outcome.date} · {entry.outcome.time}</strong></div><div className="admin-by">Recorded by {entry.outcome.by}</div><div className="admin-detail"><b>Details:</b> {entry.outcome.detail}</div></> : <button className="record-button" onClick={() => openRecord(entry)} disabled={entry.status === 'Review required'}>{entry.status === 'Review required' ? 'Review required' : '＋ Record'}</button>}</div>
