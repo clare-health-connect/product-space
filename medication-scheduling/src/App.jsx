@@ -201,10 +201,9 @@ function App() {
         <div className="context-bar"><span className="app-grid">▦</span><button>Dashboard</button><button>Profile</button><button>Records⌄</button><button>Monitoring⌄</button><span className="context-spacer" /><span className="service-user-name">Emily Carter</span></div>
         <div className="page-container">
           <div className="page-heading">
-            <div><div className="eyebrow">SERVICE USER · SU000115</div><h1>Medication Management</h1><p>View and manage Emily Carter's medication and administration records.</p></div>
+            <div><h1>Medication Management</h1><p>View and manage Emily Carter's medication and administration records.</p></div>
             <div className="heading-actions"><button className="button secondary" onClick={() => setShowMedicationEditor(true)}>＋ Add medication</button><span className="prototype-tag">Interactive prototype</span></div>
           </div>
-          <section className="service-user-strip"><div className="service-avatar">EC</div><div><strong>Emily Carter</strong><span>Rose Lodge Care Service · Active Service User</span></div><div className="strip-meta"><span>Daily medication overview</span><b>Thursday, 17 December 2026</b></div></section>
           <nav className="view-tabs" aria-label="Medication sections">
             <button className={activeView === 'medications' ? 'selected' : ''} onClick={() => setActiveView('medications')}>Current Medications</button>
             <button className={activeView === 'schedule' ? 'selected' : ''} onClick={() => setActiveView('schedule')}>Daily Medication Schedule</button>
