@@ -115,7 +115,7 @@ function RouteIcon({ code, size = 17 }) {
   const droplet = ['GU', 'UR', 'VG', 'PR'].includes(code)
   const syringe = ['IA', 'IC', 'ID', 'IM', 'IP', 'IS', 'IT', 'IV', 'SC'].includes(code)
   let paths
-  if (oral) paths = <><path d="M3 12c2.2-4.8 15.8-4.8 18 0-2.2 4.8-15.8 4.8-18 0Z" /><path d="M8 12h8" /></>
+  if (oral) paths = <><path d="M3 9c2.1-3.2 5.4-4.8 9-4.8s6.9 1.6 9 4.8c-1.8 5.8-5.1 9.8-9 10.8C8.1 18.8 4.8 14.8 3 9Z" /><path d="M5.1 9.1c2.1.9 4.4 1.3 6.9 1.3s4.8-.4 6.9-1.3" /><path d="M8 14.2c1.2 1.1 2.5 1.7 4 1.7s2.8-.6 4-1.7" /></>
   else if (eye) paths = <><path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></>
   else if (ear) paths = <path d="M18 9a6 6 0 0 0-12 0c0 3 2 4 3 5.5.8 1.1.6 3.5 2.5 3.5 1.4 0 2-1.1 2-2.5 0-1.8 2.5-2.2 2.5-4.5a2.5 2.5 0 0 0-5 0" />
   else if (nose) paths = <path d="M13 3c-1 4-2 7-3.5 10-.8 1.6-.2 3 1.5 3h4a2 2 0 0 1 0 4h-3" />
