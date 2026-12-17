@@ -43,6 +43,8 @@ jobs:
 
       - name: Build prototype
         working-directory: medication-scheduling
+        env:
+          BASE_PATH: /product-space/
         run: npm run build
 
       - name: Configure GitHub Pages
