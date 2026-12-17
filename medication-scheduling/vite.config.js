@@ -3,7 +3,7 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // The repository's GitHub Pages project site is served from /product-space/.
-  base: '/product-space/',
+  // Use the project sub-path on GitHub Pages and the domain root on other hosts.
+  base: process.env.BASE_PATH || '/',
   plugins: [react()],
 })
