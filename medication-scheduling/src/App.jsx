@@ -97,7 +97,7 @@ function FormIcon({ form, size = 25 }) {
   else if (value.includes('injection')) shape = <><path d="m7 17 9-9 3 3-9 9H7z" /><path d="m14 7 3-3 4 4-3 3M5 19l-2 2M9 15l-3-3M16 8l-3-3" /></>
   else if (value.includes('drop')) shape = <><path d="M12 3c-2.5 4-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7-6-11Z" /><path d="M9 15a3 3 0 0 0 3 3" /></>
   else if (value.includes('spray')) shape = <><rect x="8" y="9" width="10" height="12" rx="2" /><path d="M11 9V6h5l2 3M16 6h4M20 6l2-2M20 6l2 2" /></>
-  else if (value.includes('patch')) shape = <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 8l8 8M16 8l-8 8" /></>
+  else if (value.includes('patch')) shape = <g transform="rotate(-35 12 12)"><rect x="3.5" y="7" width="17" height="10" rx="3" /><rect x="8.5" y="8.5" width="7" height="7" rx="1.5" /><path d="M5.5 9.5v1M5.5 13.5v1M18.5 9.5v1M18.5 13.5v1" /></g>
   else if (value.includes('cream')) shape = <><path d="M8 4h8l-1 4H9zM9 8h6l2 12H7z" /><path d="M10 12h4" /></>
   else if (value.includes('inhaler')) shape = <><path d="M8 4h8v6h3v10H8z" /><path d="M8 10H5v4h3M12 4v-2" /></>
   else shape = <><path d="M8 3h8v4l2 2v12H6V9l2-2z" /><path d="M8 7h8M9 13h6" /></>
@@ -121,7 +121,7 @@ function RouteIcon({ code, size = 17 }) {
   else if (nose) paths = <path d="M13 3c-1 4-2 7-3.5 10-.8 1.6-.2 3 1.5 3h4a2 2 0 0 1 0 4h-3" />
   else if (lungs) paths = <><path d="M12 4v7" /><path d="M10 9c-2-2-3-1-4 2l-2 6c-.5 2 1 3 3 2 3-1 5-4 5-8" /><path d="M14 9c2-2 3-1 4 2l2 6c.5 2-1 3-3 2-3-1-5-4-5-8" /></>
   else if (tube) paths = <><path d="M8 3v7a4 4 0 0 0 8 0V3" /><path d="M8 6h8M12 14v7" /></>
-  else if (patch) paths = <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 8l8 8M16 8l-8 8" /></>
+  else if (patch) paths = <g transform="rotate(-35 12 12)"><rect x="3.5" y="7" width="17" height="10" rx="3" /><rect x="8.5" y="8.5" width="7" height="7" rx="1.5" /><path d="M5.5 9.5v1M5.5 13.5v1M18.5 9.5v1M18.5 13.5v1" /></g>
   else if (droplet) paths = <path d="M12 3c-2.5 4-6 7.3-6 11a6 6 0 0 0 12 0c0-3.7-3.5-7-6-11Z" />
   else if (syringe) paths = <><path d="m5 19 10-10" /><path d="m12 5 7 7M14 3l7 7M3 21l4-4M8 16l-4-4" /><path d="m10 7 7 7" /></>
   else paths = <><circle cx="12" cy="12" r="8" /><path d="M12 8v8M8 12h8" /></>
